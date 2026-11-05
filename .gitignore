@@ -1,0 +1,14 @@
+# Installed dependencies and generated build output
+node_modules/
+dist/
+
+# Local credentials and environment overrides
+.env
+.env.*
+!.env.example
+
+# OS/editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

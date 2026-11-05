@@ -1,0 +1,97 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function signedIn() {
+      return request.auth != null;
+    }
+
+    function hasRole(role) {
+      return signedIn() && request.auth.token.role == role;
+    }
+
+    function isAdmin() {
+      return hasRole('admin');
+    }
+
+    function isOperationsStaff() {
+      return hasRole('admin') || hasRole('staff');
+    }
+
+    function isDriver() {
+      return hasRole('driver');
+    }
+
+    function isOwner(userId) {
+      return signedIn() && request.auth.uid == userId;
+    }
+
+    match /users/{userId} {
+      allow read: if isOwner(userId) || isAdmin();
+      allow create: if signedIn() && isOwner(userId) && request.resource.data.role == 'student';
+      allow update: if isAdmin() || (isOwner(userId) && request.resource.data.role == resource.data.role);
+      allow delete: if isAdmin();
+    }
+
+    match /buses/{busId} {
+      allow read: if signedIn();
+      allow create, delete: if isAdmin();
+      allow update: if isAdmin() || (isDriver() && resource.data.assignedDriverId == request.auth.uid);
+    }
+
+    match /routes/{routeId} {
+      allow read: if signedIn();
+      allow write: if isAdmin();
+    }
+
+    match /trips/{tripId} {
+      allow read: if signedIn();
+      allow create: if isAdmin() || (isDriver() && request.resource.data.driverId == request.auth.uid);
+      allow update: if isAdmin() || (isDriver() && resource.data.driverId == request.auth.uid);
+      allow delete: if isAdmin();
+    }
+
+    match /busLocations/{locationId} {
+      allow read: if signedIn();
+      allow create, update: if isAdmin() || (isDriver() && request.resource.data.driver_id == request.auth.uid);
+      allow delete: if isAdmin();
+    }
+
+    match /busPasses/{passId} {
+      allow read: if isAdmin() || (signedIn() && resource.data.studentId == request.auth.uid) || isDriver();
+      allow create, update, delete: if isAdmin();
+    }
+
+    match /boardingRecords/{recordId} {
+      allow read: if isAdmin() || isDriver() || (signedIn() && resource.data.studentId == request.auth.uid);
+      allow create: if isDriver() || isAdmin();
+      allow update, delete: if isAdmin();
+    }
+
+    match /incidents/{incidentId} {
+      allow read: if isAdmin() || isDriver() || (signedIn() && resource.data.reporter_id == request.auth.uid);
+      allow create: if signedIn() && request.resource.data.reporter_id == request.auth.uid;
+      allow update: if isAdmin() || isDriver();
+      allow delete: if isAdmin();
+    }
+
+    match /sosAlerts/{alertId} {
+      allow read: if isAdmin() || isDriver() || (signedIn() && resource.data.studentId == request.auth.uid);
+      allow create: if signedIn() && request.resource.data.studentId == request.auth.uid;
+      allow update: if isAdmin() || isDriver();
+      allow delete: if isAdmin();
+    }
+
+    match /notifications/{notificationId} {
+      allow read: if isAdmin() || (signedIn() && resource.data.recipientId == request.auth.uid);
+      allow create: if isOperationsStaff();
+      allow update: if isAdmin() || (signedIn() && resource.data.recipientId == request.auth.uid);
+      allow delete: if isAdmin();
+    }
+
+    match /maintenanceRecords/{maintenanceId} {
+      allow read: if signedIn();
+      allow create, update, delete: if isAdmin();
+    }
+  }
+}

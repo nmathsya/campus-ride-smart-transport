@@ -1,0 +1,140 @@
+@import 'leaflet/dist/leaflet.css';
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    background-color: #F8F7F2;
+    color: #191C21;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  }
+}
+
+/* Custom Sleek Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: #D8D5CC;
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #C4C0B4;
+}
+
+/* Mint status pulse animation */
+@keyframes mintPulse {
+  0% {
+    transform: scale(0.95);
+    box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.6);
+  }
+  70% {
+    transform: scale(1);
+    box-shadow: 0 0 0 8px rgba(16, 185, 129, 0);
+  }
+  100% {
+    transform: scale(0.95);
+    box-shadow: 0 0 0 0 rgba(16, 185, 129, 0);
+  }
+}
+
+.mint-live-pulse {
+  animation: mintPulse 2s cubic-bezier(0.45, 0, 0.2, 1) infinite;
+}
+
+/* Blue pulse animation for bus marker */
+@keyframes bluePulse {
+  0% {
+    transform: scale(0.95);
+    box-shadow: 0 0 0 0 rgba(53, 99, 246, 0.5);
+  }
+  70% {
+    transform: scale(1);
+    box-shadow: 0 0 0 14px rgba(53, 99, 246, 0);
+  }
+  100% {
+    transform: scale(0.95);
+    box-shadow: 0 0 0 0 rgba(53, 99, 246, 0);
+  }
+}
+
+.bus-blue-pulse {
+  animation: bluePulse 2s cubic-bezier(0.45, 0, 0.2, 1) infinite;
+}
+
+/* Leaflet Container & Overrides */
+.leaflet-container {
+  font-family: 'Inter', system-ui, -apple-system, sans-serif !important;
+  border-radius: inherit;
+  z-index: 1;
+  background: #F4F2EB !important;
+}
+
+/* Leaflet Attribution custom styling */
+.leaflet-control-attribution {
+  background: rgba(255, 255, 255, 0.88) !important;
+  backdrop-filter: blur(4px);
+  padding: 3px 8px !important;
+  border-radius: 8px 0 0 0;
+  font-size: 10px !important;
+  color: #667085 !important;
+  border-top: 1px solid #EAE7DD;
+  border-left: 1px solid #EAE7DD;
+}
+
+.leaflet-control-attribution a {
+  color: #3563F6 !important;
+  text-decoration: none;
+  font-weight: 500;
+}
+
+.leaflet-control-attribution a:hover {
+  text-decoration: underline;
+}
+
+/* Leaflet Custom Popups */
+.leaflet-popup-content-wrapper {
+  background: #FFFFFF !important;
+  color: #191C21 !important;
+  border-radius: 16px !important;
+  box-shadow: 0 10px 25px -5px rgba(25, 28, 33, 0.15), 0 8px 10px -6px rgba(25, 28, 33, 0.1) !important;
+  border: 1px solid #EAE7DD !important;
+  padding: 0 !important;
+}
+
+.leaflet-popup-content {
+  margin: 0 !important;
+  line-height: 1.4 !important;
+}
+
+.leaflet-popup-tip {
+  background: #FFFFFF !important;
+}
+
+/* Tooltip custom styling for non-overlapping labels */
+.leaflet-tooltip.custom-stop-tooltip {
+  background: #FFFFFF;
+  color: #191C21;
+  border: 1px solid #EAE7DD;
+  border-radius: 8px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+  font-size: 11px;
+  font-weight: 600;
+  padding: 3px 7px;
+  white-space: nowrap;
+}
+
+.leaflet-tooltip.custom-stop-tooltip::before {
+  border-top-color: #FFFFFF;
+}
